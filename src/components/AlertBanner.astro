@@ -1,0 +1,9 @@
+---
+import { site } from '../data/site';
+---
+{site.alert.enabled && site.alert.message && (
+  <div class="alert" role="status">{site.alert.message}</div>
+)}
+<style>
+  .alert { background: var(--yellow); color: var(--navy); text-align: center; font-size: var(--fs-small); line-height: var(--lh-small); font-weight: 600; padding: 8px var(--margin); }
+</style>

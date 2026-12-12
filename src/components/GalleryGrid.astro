@@ -1,0 +1,24 @@
+---
+import { getCollection } from 'astro:content';
+import Photo from './Photo.astro';
+interface Props { limit?: number; captions?: boolean; }
+const { limit, captions = false } = Astro.props;
+const all = (await getCollection('gallery')).sort((a, b) => a.data.order - b.data.order);
+const items = limit ? all.slice(0, limit) : all;
+---
+<ul class="gallery">
+  {items.map((p) => (
+    <li>
+      <figure>
+        <Photo image={p.data.image} alt={p.data.caption} ratio="1x1" label="Photo" sizes="(min-width: 768px) 280px, 50vw" />
+        {captions && <figcaption class="small muted">{p.data.caption}</figcaption>}
+      </figure>
+    </li>
+  ))}
+</ul>
+<style>
+  .gallery { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--gallery-gap); grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  figure { margin: 0; }
+  figcaption { margin-top: var(--space-2); }
+  @media (min-width: 768px) { .gallery { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+</style>

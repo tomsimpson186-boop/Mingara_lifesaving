@@ -1,11 +1,100 @@
 ---
-import Welcome from '../components/Welcome.astro';
-import Layout from '../layouts/Layout.astro';
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Photo from '../components/Photo.astro';
+import SectionHead from '../components/SectionHead.astro';
+import NewsCard from '../components/NewsCard.astro';
+import EventRow from '../components/EventRow.astro';
+import ProgramCard from '../components/ProgramCard.astro';
+import CtaBand from '../components/CtaBand.astro';
+import GalleryGrid from '../components/GalleryGrid.astro';
+import SponsorStrip from '../components/SponsorStrip.astro';
+import { site } from '../data/site';
+import { newsHighlights, upcomingEvents } from '../lib/content';
 
-// Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
-// Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
+const news = await newsHighlights(3);
+const [lead, ...rest] = news;
+const events = await upcomingEvents(3);
+const programs = (await getCollection('programs')).sort((a, b) => a.data.order - b.data.order).slice(0, 3);
 ---
+<BaseLayout>
+  <section class="hero on-navy">
+    <div class="hero__text">
+      <p class="label label--wide label--yellow">ROYAL LIFE SAVING · CENTRAL COAST</p>
+      <h1>{site.tagline}</h1>
+      <p class="hero__lead">{site.description}</p>
+      <div class="btn-row">
+        <a class="btn btn--primary" href={site.joinUrl}>Join the club</a>
+        <a class="btn btn--secondary" href="/events/">See upcoming events</a>
+      </div>
+    </div>
+    <div class="hero__photo">
+      <Photo ratio="4x3" label="Hero photo" priority />
+    </div>
+  </section>
 
-<Layout>
-	<Welcome />
-</Layout>
+  {(news.length > 0 || events.length > 0) && (
+    <section class="section">
+      <div class="container split">
+        {news.length > 0 && (
+          <div>
+            <SectionHead title="News highlights" href="/about/news/" linkText="News library" />
+            <div class="news-grid">
+              <NewsCard entry={lead} featured />
+              {rest.length > 0 && (
+                <div class="news-side">
+                  {rest.map((n) => <NewsCard entry={n} />)}
+                </div>
+              )}
+            </div>
+          </div>
+        )}
+        {events.length > 0 && (
+          <div class:list={{ 'split__wide': news.length === 0 }}>
+            <SectionHead title="Upcoming events" href="/events/" linkText="All events" />
+            <ul class="event-list">
+              {events.map((e) => <EventRow event={e} />)}
+            </ul>
+          </div>
+        )}
+      </div>
+    </section>
+  )}
+
+  <section class="section section--alt">
+    <div class="container">
+      <SectionHead title="Programs" href="/programs/" linkText="All programs" />
+      <div class="grid grid--3">
+        {programs.map((p, i) => <ProgramCard program={p} index={i} />)}
+      </div>
+    </div>
+  </section>
+
+  <CtaBand />
+
+  <section class="section">
+    <div class="container">
+      <SectionHead title="Gallery" href="/gallery/" linkText="View all photos" />
+      <GalleryGrid limit={4} />
+    </div>
+  </section>
+
+  <SponsorStrip />
+</BaseLayout>
+
+<style>
+  .hero { background: var(--navy); color: var(--white); display: grid; grid-template-columns: minmax(0, 1fr); }
+  .hero__text { padding: var(--space-7) var(--margin); display: flex; flex-direction: column; gap: var(--space-5); justify-content: center; }
+  .hero__lead { color: var(--on-navy); font-size: var(--fs-lead); line-height: var(--lh-lead); max-width: 520px; }
+  .hero__photo { order: 3; }
+  .hero__photo :global(.photo) { border-radius: 0; }
+  .news-grid { display: grid; gap: var(--card-gap); grid-template-columns: minmax(0, 1fr); }
+  .news-side { display: flex; flex-direction: column; gap: var(--card-gap); }
+  @media (min-width: 768px) {
+    .hero { grid-template-columns: repeat(2, minmax(0, 1fr)); min-height: 560px; }
+    .hero__text { padding: var(--space-9) var(--space-7) var(--space-9) max(var(--space-8), calc((100vw - var(--content-width)) / 2 + var(--margin))); }
+    .hero__photo { order: 0; }
+    .hero__photo :global(.photo) { height: 100%; aspect-ratio: auto; min-height: 480px; }
+    .news-grid { grid-template-columns: 3fr 2fr; }
+  }
+</style>

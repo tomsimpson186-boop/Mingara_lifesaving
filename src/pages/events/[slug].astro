@@ -1,0 +1,24 @@
+---
+import { render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageTitle from '../../components/PageTitle.astro';
+import { upcomingEvents, formatDate } from '../../lib/content';
+
+export async function getStaticPaths() {
+  return (await upcomingEvents()).map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
+}
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+const { title, date, time, location, summary, link } = entry.data;
+const eventLd = { '@context': 'https://schema.org', '@type': 'Event', name: title, startDate: date.toISOString(), location: location ? { '@type': 'Place', name: location } : undefined, description: summary };
+---
+<BaseLayout title={title} description={summary}>
+  <PageTitle title={title} intro={[formatDate(date, { weekday: 'long' }), time, location].filter(Boolean).join(' · ')} crumbs={[{ label: 'Events', href: '/events/' }]} />
+  <section class="section">
+    <div class="container stack stack--md">
+      <div class="prose"><Content /></div>
+      {link && <p><a class="btn btn--primary" href={link} rel="noopener">More information</a></p>}
+    </div>
+  </section>
+  <script type="application/ld+json" set:html={JSON.stringify(eventLd)} />
+</BaseLayout>

@@ -1,0 +1,19 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import PageTitle from '../../../components/PageTitle.astro';
+import NewsCard from '../../../components/NewsCard.astro';
+import { allNews } from '../../../lib/content';
+const news = await allNews();
+---
+<BaseLayout title="News library" description="Every news story from Mingara Lifesaving.">
+  <PageTitle title="News library" intro="Club news, results and announcements." crumbs={[{ label: 'About', href: '/about/' }]} />
+  <section class="section">
+    <div class="container">
+      {news.length === 0 ? <p>No news yet.</p> : (
+        <div class="grid grid--3">
+          {news.map((n) => <NewsCard entry={n} featured />)}
+        </div>
+      )}
+    </div>
+  </section>
+</BaseLayout>

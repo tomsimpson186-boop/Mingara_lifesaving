@@ -1,0 +1,35 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageTitle from '../../components/PageTitle.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { site } from '../../data/site';
+---
+<BaseLayout title="About" description="About Mingara Lifesaving: our story, our committee and our connection with Surf Life Saving Central Coast.">
+  <PageTitle title="About our club" intro="[One sentence introducing the club and its purpose.]" />
+  <section class="section">
+    <div class="container split">
+      <div class="prose">
+        <h2>Our story</h2>
+        <p>[Club history: when it started, where it is based and what it has achieved.]</p>
+        <h2>What we do</h2>
+        <p>[A short description of the club's training, programs and community work.]</p>
+        <h2>Our connection with Surf Life Saving Central Coast</h2>
+        <p>Mingara Lifesaving is a Royal Life Saving club with strong ties to <a href={site.slsUrl} rel="noopener">Surf Life Saving Central Coast</a>. [Describe how the two work together.]</p>
+      </div>
+      <aside class="card">
+        <div class="card__body">
+          <h3 class="card__title">More about the club</h3>
+          <ul class="stack aside-list">
+            <li><a class="link" href="/about/committee/">Meet the committee</a></li>
+            <li><a class="link" href="/about/news/">News library</a></li>
+            <li><a class="link" href="/programs/">Our programs</a></li>
+          </ul>
+        </div>
+      </aside>
+    </div>
+  </section>
+  <CtaBand />
+</BaseLayout>
+<style>
+  .aside-list { list-style: none; margin: 0; padding: 0; --stack: var(--space-3); }
+</style>

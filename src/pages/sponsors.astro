@@ -1,0 +1,37 @@
+---
+import { getCollection } from 'astro:content';
+import { Image } from 'astro:assets';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageTitle from '../components/PageTitle.astro';
+const all = await getCollection('sponsors');
+const tiers = (['Principal', 'Major', 'Supporter'] as const)
+  .map((tier) => ({ tier, items: all.filter((s) => s.data.tier === tier) }))
+  .filter((t) => t.items.length > 0);
+---
+<BaseLayout title="Sponsors" description="The businesses and organisations that support Mingara Lifesaving.">
+  <PageTitle title="Sponsors and supporters" intro="Thank you to the businesses and organisations that make our club possible." />
+  <section class="section">
+    <div class="container stack stack--lg">
+      {tiers.map((t) => (
+        <div>
+          <h2 class="tier-title">{t.tier === 'Supporter' ? 'Supporters' : `${t.tier} sponsors`}</h2>
+          <ul class="sponsors">
+            {t.items.map((s) => (
+              <li class="card"><div class="card__body sponsor">
+                {s.data.logo ? <Image src={s.data.logo} alt={s.data.name} height={96} /> : <span>{s.data.name}</span>}
+                {s.data.url && <a class="link" href={s.data.url} rel="noopener sponsored">Visit website</a>}
+              </div></li>
+            ))}
+          </ul>
+        </div>
+      ))}
+      <p class="muted">Interested in supporting the club? <a href="/contact/">Get in touch</a>.</p>
+    </div>
+  </section>
+</BaseLayout>
+<style>
+  .tier-title { margin-bottom: var(--space-4); font-size: var(--fs-h3); line-height: var(--lh-h3); }
+  .sponsors { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--card-gap); grid-template-columns: minmax(0, 1fr); }
+  .sponsor { align-items: center; justify-content: center; text-align: center; min-height: 140px; }
+  @media (min-width: 768px) { .sponsors { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+</style>

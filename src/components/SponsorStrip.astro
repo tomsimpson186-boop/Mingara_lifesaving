@@ -1,0 +1,28 @@
+---
+import { getCollection } from 'astro:content';
+import { Image } from 'astro:assets';
+const sponsors = await getCollection('sponsors');
+---
+{sponsors.length > 0 && (
+  <section class="strip">
+    <div class="container strip__inner">
+      <p class="label label--wide muted">THANK YOU TO OUR SUPPORTERS</p>
+      <ul class="strip__list">
+        {sponsors.map((s) => (
+          <li class="strip__item">
+            {s.data.logo
+              ? <Image src={s.data.logo} alt={s.data.name} height={72} />
+              : <span>{s.data.name}</span>}
+          </li>
+        ))}
+      </ul>
+      <a class="link" href="/sponsors/">Our sponsors</a>
+    </div>
+  </section>
+)}
+<style>
+  .strip { background: var(--white); border-top: 1px solid var(--line); }
+  .strip__inner { padding-block: var(--space-7); display: flex; flex-direction: column; align-items: center; gap: var(--space-5); text-align: center; }
+  .strip__list { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-5); }
+  .strip__item { min-width: 160px; height: 72px; padding: 0 var(--space-4); border: 1px solid var(--line); border-radius: var(--radius); display: flex; align-items: center; justify-content: center; color: var(--slate); font-size: var(--fs-small); }
+</style>

@@ -1,0 +1,20 @@
+---
+import { site } from '../data/site';
+interface Props { title?: string; text?: string; }
+const { title = 'Ready to get involved?', text = 'Joining happens through our official membership system and takes a few minutes.' } = Astro.props;
+---
+<section class="section--band on-teal">
+  <div class="container band">
+    <div class="band__text">
+      <h2>{title}</h2>
+      <p>{text}</p>
+    </div>
+    <a class="btn btn--primary" href={site.joinUrl}>Join the club</a>
+  </div>
+</section>
+<style>
+  .band { display: flex; flex-direction: column; gap: var(--space-5); align-items: flex-start; }
+  .band__text { max-width: 640px; }
+  .band p { margin-top: var(--space-3); font-size: var(--fs-lead); line-height: var(--lh-lead); }
+  @media (min-width: 768px) { .band { flex-direction: row; align-items: center; justify-content: space-between; gap: var(--space-6); } }
+</style>
