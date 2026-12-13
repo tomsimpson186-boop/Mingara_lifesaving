@@ -6,7 +6,7 @@ import ProgramCard from '../../components/ProgramCard.astro';
 import CtaBand from '../../components/CtaBand.astro';
 const programs = (await getCollection('programs')).sort((a, b) => a.data.order - b.data.order);
 ---
-<BaseLayout title="Programs" description="Training and programs run by Mingara Lifesaving.">
+<BaseLayout crumbs={[]} title="Programs" description="Explore the training and programs run by Mingara Lifesaving, a Royal Life Saving club on the Central Coast.">
   <PageTitle title="Programs" intro="[One sentence on what the club offers and who it is for.]" />
   <section class="section">
     <div class="container grid grid--3">

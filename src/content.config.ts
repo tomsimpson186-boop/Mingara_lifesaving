@@ -18,12 +18,18 @@ const events = defineCollection({
 const news = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/news' }),
   schema: ({ image }) =>
-    z.object({
+    z
+      .object({
       title: z.string(),
       date: z.coerce.date(),
       summary: z.string(),
+      updated: z.coerce.date().optional(),
       image: image().optional(),
       imageAlt: z.string().optional(),
+      })
+    .refine((d) => !d.image || (d.imageAlt && d.imageAlt.trim() !== ''), {
+      message: 'Add imageAlt (a short description of the photo) whenever a news image is used.',
+      path: ['imageAlt'],
     }),
 });
 

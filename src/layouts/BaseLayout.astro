@@ -2,24 +2,40 @@
 import '@fontsource-variable/source-serif-4/opsz.css';
 import '@fontsource-variable/source-sans-3/index.css';
 import '../styles/global.css';
+import serifLatin from '@fontsource-variable/source-serif-4/files/source-serif-4-latin-opsz-normal.woff2?url';
+import sansLatin from '@fontsource-variable/source-sans-3/files/source-sans-3-latin-wght-normal.woff2?url';
 import AlertBanner from '../components/AlertBanner.astro';
 import SiteHeader from '../components/SiteHeader.astro';
 import SiteFooter from '../components/SiteFooter.astro';
 import MobileBar from '../components/MobileBar.astro';
 import { site } from '../data/site';
+import { breadcrumbSchema, clubSchema, indexingOn, websiteSchema } from '../lib/seo';
 
-interface Props { title?: string; description?: string; noindex?: boolean; }
-const { title, description = site.description, noindex = false } = Astro.props;
+interface Props {
+  title?: string;
+  description?: string;
+  noindex?: boolean;
+  /** Parent pages for the breadcrumb trail (the current page is added automatically). */
+  crumbs?: { label: string; href: string }[];
+  /** Extra structured data objects for this page. */
+  schema?: Record<string, unknown>[];
+  type?: 'website' | 'article';
+  publishedTime?: Date;
+  modifiedTime?: Date;
+}
+const { title, description = site.description, noindex = false, crumbs, schema = [], type = 'website', publishedTime, modifiedTime } = Astro.props;
+
+const origin = Astro.site!;
+const path = Astro.url.pathname;
 const pageTitle = title ? `${title} | ${site.name}` : `${site.name} | Royal Life Saving club, Central Coast`;
-const canonical = new URL(Astro.url.pathname, Astro.site).href;
-const jsonLd = {
-  '@context': 'https://schema.org',
-  '@type': 'SportsOrganization',
-  name: site.name,
-  url: Astro.site?.href,
-  description: site.description,
-  parentOrganization: { '@type': 'Organization', name: 'Surf Life Saving Central Coast', url: site.slsUrl },
-};
+const canonical = new URL(path, origin).href;
+const ogImage = new URL('/og-default.png', origin).href;
+const robots = indexingOn && !noindex ? 'index, follow, max-image-preview:large' : 'noindex, nofollow';
+
+const graph: Record<string, unknown>[] = [];
+if (path === '/') graph.push(clubSchema(origin), websiteSchema(origin));
+if (crumbs && title) graph.push(breadcrumbSchema(crumbs, title, origin, path));
+graph.push(...schema);
 ---
 <!doctype html>
 <html lang="en-AU">
@@ -28,17 +44,32 @@ const jsonLd = {
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{pageTitle}</title>
     <meta name="description" content={description} />
+    <meta name="robots" content={robots} />
     <link rel="canonical" href={canonical} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
+    <link rel="alternate" type="application/rss+xml" title={`${site.name} news`} href="/rss.xml" />
+    <link rel="preload" href={serifLatin} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={sansLatin} as="font" type="font/woff2" crossorigin />
     <meta name="theme-color" content="#0B2545" />
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content={type} />
     <meta property="og:site_name" content={site.name} />
+    <meta property="og:locale" content="en_AU" />
     <meta property="og:title" content={pageTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={`${site.name} logo on a navy background`} />
+    {publishedTime && <meta property="article:published_time" content={publishedTime.toISOString()} />}
+    {modifiedTime && <meta property="article:modified_time" content={modifiedTime.toISOString()} />}
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={pageTitle} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
     <meta name="generator" content={Astro.generator} />
-    {noindex && <meta name="robots" content="noindex" />}
-    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+    {graph.map((g) => <script type="application/ld+json" set:html={JSON.stringify(g)} />)}
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>

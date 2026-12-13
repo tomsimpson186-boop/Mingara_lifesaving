@@ -4,7 +4,7 @@ import PageTitle from '../components/PageTitle.astro';
 import { site } from '../data/site';
 const ready = Boolean(site.formEndpoint);
 ---
-<BaseLayout title="Contact" description="Get in touch with Mingara Lifesaving.">
+<BaseLayout crumbs={[]} title="Contact" description="Contact Mingara Lifesaving with questions about programs, events, joining the club or sponsorship.">
   <PageTitle title="Contact us" intro="Questions about programs, events or sponsorship? Send us a message." />
   <section class="section">
     <div class="container split">
