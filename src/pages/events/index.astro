@@ -1,0 +1,17 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageTitle from '../../components/PageTitle.astro';
+import EventRow from '../../components/EventRow.astro';
+import { upcomingEvents } from '../../lib/content';
+const events = await upcomingEvents();
+---
+<BaseLayout title="Events and carnivals" description="Upcoming events, training days and carnivals at Mingara Lifesaving.">
+  <PageTitle title="Events and carnivals" intro="What is coming up. Past events are removed automatically." />
+  <section class="section">
+    <div class="container">
+      {events.length === 0
+        ? <p>No events are scheduled right now. Check back soon.</p>
+        : <ul class="event-list">{events.map((e) => <EventRow event={e} />)}</ul>}
+    </div>
+  </section>
+</BaseLayout>

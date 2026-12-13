@@ -1,0 +1,20 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageTitle from '../components/PageTitle.astro';
+import { site } from '../data/site';
+---
+<BaseLayout title="Privacy" description="How Mingara Lifesaving handles personal information on this website.">
+  <PageTitle title="Privacy" intro="[Draft for committee review before launch.]" />
+  <section class="section">
+    <div class="container prose">
+      <h2>What this website collects</h2>
+      <p>This website does not collect membership details. Joining and renewals happen through our official sign-up system, which has its own privacy policy. If you use our contact form, we receive your name, email address and message so we can reply.</p>
+      <h2>Photos</h2>
+      <p>Photos on this site are used to promote the club. [Describe the consent process for people, and for children in particular, and how to ask for a photo to be removed.]</p>
+      <h2>Third parties</h2>
+      <p>This site is hosted by [hosting provider]. [List any form, analytics or map services used.]</p>
+      <h2>Contact</h2>
+      <p>For privacy questions, email {site.email}.</p>
+    </div>
+  </section>
+</BaseLayout>

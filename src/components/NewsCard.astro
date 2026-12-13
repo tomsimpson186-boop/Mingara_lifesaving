@@ -1,0 +1,18 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import Photo from './Photo.astro';
+import { formatDate } from '../lib/content';
+interface Props { entry: CollectionEntry<'news'>; featured?: boolean; }
+const { entry, featured = false } = Astro.props;
+const { title, date, summary, image, imageAlt } = entry.data;
+const href = `/about/news/${entry.id}/`;
+---
+<article class="card">
+  {featured && <Photo image={image} alt={imageAlt ?? ''} ratio="3x2" label="News photo" />}
+  <div class="card__body">
+    <p class="label">News · {formatDate(date, { day: 'numeric', month: 'short', year: 'numeric' })}</p>
+    <h3 class:list={['card__title', { 'card__title--lg': featured }]}><a href={href}>{title}</a></h3>
+    {featured && <p class="card__text">{summary}</p>}
+    {featured && <a class="link" href={href}>Read the story</a>}
+  </div>
+</article>

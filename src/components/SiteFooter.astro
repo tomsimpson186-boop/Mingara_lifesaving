@@ -1,0 +1,44 @@
+---
+import { site } from '../data/site';
+---
+<footer class="site-footer on-navy">
+  <div class="container site-footer__inner">
+    <div class="site-footer__about">
+      <p class="site-footer__name">{site.name}</p>
+      <p>Connected with <a href={site.slsUrl} rel="noopener">Surf Life Saving Central Coast</a>.</p>
+      <p>{site.address}<br />{site.email}</p>
+    </div>
+    <nav aria-label="Explore">
+      <p class="label label--wide label--yellow">EXPLORE</p>
+      <ul>
+        <li><a href="/about/">About</a></li>
+        <li><a href="/programs/">Programs</a></li>
+        <li><a href="/events/">Events</a></li>
+        <li><a href="/gallery/">Gallery</a></li>
+      </ul>
+    </nav>
+    <nav aria-label="Club">
+      <p class="label label--wide label--yellow">CLUB</p>
+      <ul>
+        <li><a href={site.joinUrl}>Join</a></li>
+        <li><a href="/sponsors/">Sponsors</a></li>
+        <li><a href="/contact/">Contact</a></li>
+        <li><a href="/privacy/">Privacy</a></li>
+      </ul>
+    </nav>
+  </div>
+</footer>
+<style>
+  .site-footer { background: var(--navy); color: var(--on-navy); padding-block: var(--space-7) 104px; }
+  .site-footer__inner { display: grid; gap: var(--space-6); grid-template-columns: minmax(0, 1fr); }
+  .site-footer__about > * + * { margin-top: var(--space-3); }
+  .site-footer__name { font-family: var(--font-serif); font-weight: 600; font-size: 26px; line-height: 32px; color: var(--white); }
+  .site-footer ul { list-style: none; margin: var(--space-3) 0 0; padding: 0; }
+  .site-footer li + li { margin-top: var(--space-2); }
+  .site-footer a { color: var(--on-navy); }
+  .site-footer a:hover { color: var(--white); }
+  @media (min-width: 768px) {
+    .site-footer { padding-block: var(--space-8); }
+    .site-footer__inner { grid-template-columns: 2fr 1fr 1fr; gap: var(--space-7); }
+  }
+</style>

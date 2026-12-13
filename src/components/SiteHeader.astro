@@ -1,0 +1,74 @@
+---
+import Logo from './Logo.astro';
+import { nav, site } from '../data/site';
+const path = Astro.url.pathname;
+const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWith(href));
+---
+<header class="site-header">
+  <div class="container site-header__inner">
+    <Logo />
+
+    <nav class="nav" aria-label="Main">
+      <ul class="nav__list">
+        {nav.map((item) => (
+          <li class="nav__item">
+            <a href={item.href} aria-current={isActive(item.href) ? 'page' : undefined}>{item.label}</a>
+            {item.children && (
+              <ul class="nav__sub">
+                {item.children.map((c) => (
+                  <li><a href={c.href}>{c.label}</a></li>
+                ))}
+              </ul>
+            )}
+          </li>
+        ))}
+        <li><a class="btn btn--primary nav__join" href={site.joinUrl}>Join</a></li>
+      </ul>
+    </nav>
+
+    <details class="menu">
+      <summary aria-label="Open menu">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" /></svg>
+      </summary>
+      <nav class="menu__panel" aria-label="Mobile">
+        <ul>
+          {nav.map((item) => (
+            <>
+              <li><a href={item.href}>{item.label}</a></li>
+              {item.children && item.children.slice(1).map((c) => (
+                <li class="menu__child"><a href={c.href}>{c.label}</a></li>
+              ))}
+            </>
+          ))}
+        </ul>
+      </nav>
+    </details>
+  </div>
+</header>
+
+<style>
+  .site-header { background: var(--white); border-bottom: 1px solid var(--line); position: relative; z-index: 20; }
+  .site-header__inner { display: flex; align-items: center; justify-content: space-between; gap: var(--space-5); padding-block: var(--space-2); }
+  .nav { display: none; }
+  .nav__list { display: flex; align-items: center; gap: 28px; list-style: none; margin: 0; padding: 0; }
+  .nav__item { position: relative; }
+  .nav a:not(.btn) { color: var(--navy); text-decoration: none; font-weight: 600; font-size: 16px; line-height: 24px; padding: 12px 2px; display: inline-block; }
+  .nav a:not(.btn):hover, .nav a[aria-current='page'] { color: var(--teal); }
+  .nav__join { min-height: 44px; padding: 8px 24px; }
+  .nav__sub { display: none; position: absolute; top: 100%; left: -16px; min-width: 200px; background: var(--white); border: 1px solid var(--line); border-radius: var(--radius); list-style: none; margin: 0; padding: var(--space-2); }
+  .nav__item:hover .nav__sub, .nav__item:focus-within .nav__sub { display: block; }
+  .nav__sub a { display: block; padding: 10px 12px !important; }
+
+  .menu summary { list-style: none; width: 48px; height: 48px; display: flex; align-items: center; justify-content: center; cursor: pointer; color: var(--navy); }
+  .menu summary::-webkit-details-marker { display: none; }
+  .menu__panel { position: absolute; left: 0; right: 0; top: 100%; background: var(--white); border-bottom: 1px solid var(--line); padding: var(--space-3) var(--margin) var(--space-5); }
+  .menu__panel ul { list-style: none; margin: 0; padding: 0; }
+  .menu__panel a { display: block; padding: 12px 0; min-height: 48px; color: var(--navy); font-weight: 600; text-decoration: none; border-bottom: 1px solid var(--line); }
+  .menu__child a { padding-left: var(--space-4); font-weight: 400; }
+
+  @media (min-width: 960px) {
+    .nav { display: block; }
+    .menu { display: none; }
+    .site-header__inner { padding-block: var(--space-4); }
+  }
+</style>

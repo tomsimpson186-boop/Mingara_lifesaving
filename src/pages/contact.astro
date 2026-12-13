@@ -1,0 +1,28 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageTitle from '../components/PageTitle.astro';
+import { site } from '../data/site';
+const ready = Boolean(site.formEndpoint);
+---
+<BaseLayout title="Contact" description="Get in touch with Mingara Lifesaving.">
+  <PageTitle title="Contact us" intro="Questions about programs, events or sponsorship? Send us a message." />
+  <section class="section">
+    <div class="container split">
+      <form class="stack stack--md" method="post" action={site.formEndpoint || undefined}>
+        <div class="field"><label for="name">Your name</label><input id="name" name="name" type="text" autocomplete="name" required /></div>
+        <div class="field"><label for="email">Email address</label><input id="email" name="email" type="email" autocomplete="email" required /></div>
+        <div class="field"><label for="message">Message</label><textarea id="message" name="message" required></textarea></div>
+        <div class="hp" aria-hidden="true"><label for="website">Leave this empty</label><input id="website" name="website" type="text" tabindex="-1" autocomplete="off" /></div>
+        <p class="small muted">We only use your details to reply to your message. See our <a href="/privacy/">privacy page</a>.</p>
+        <div><button class="btn btn--primary" type="submit" disabled={!ready}>Send message</button></div>
+        {!ready && <p class="small" role="note">[The form is not connected yet. Until then, email {site.email}.]</p>}
+      </form>
+      <aside class="card"><div class="card__body">
+        <h2 class="card__title">Club details</h2>
+        <p>{site.address}</p>
+        <p>{site.email}</p>
+        <p class="small muted">Mingara Lifesaving is connected with <a href={site.slsUrl} rel="noopener">Surf Life Saving Central Coast</a>.</p>
+      </div></aside>
+    </div>
+  </section>
+</BaseLayout>

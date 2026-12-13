@@ -1,0 +1,17 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { dayOf, monthShort } from '../lib/content';
+interface Props { event: CollectionEntry<'events'>; }
+const { event } = Astro.props;
+const { title, date, time, location } = event.data;
+---
+<li class="event">
+  <div class="event__date">
+    <span class="event__day">{dayOf(date)}</span>
+    <span class="event__month label">{monthShort(date)}</span>
+  </div>
+  <div>
+    <a class="event__title" href={`/events/${event.id}/`}>{title}</a>
+    <p class="small muted">{[time, location].filter(Boolean).join(' · ')}</p>
+  </div>
+</li>

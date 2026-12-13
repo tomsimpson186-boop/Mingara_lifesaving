@@ -1,0 +1,33 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageTitle from '../components/PageTitle.astro';
+import { site } from '../data/site';
+const steps = [
+  ['Choose a program', 'Have a look at our programs and pick the one that suits you or your family.'],
+  ['Sign up through the official system', 'Membership is handled through our official sign-up system. We never collect member details on this website.'],
+  ['Come along', "We'll confirm your first session. [Add what to bring and where to meet.]"],
+];
+---
+<BaseLayout title="Join the club" description="How to become a member of Mingara Lifesaving.">
+  <PageTitle title="Join the club" intro="Joining takes a few minutes. Here is how it works." />
+  <section class="section">
+    <div class="container stack stack--lg">
+      <ol class="steps">
+        {steps.map(([t, d], i) => (
+          <li class="card"><div class="card__body">
+            <p class="card__num">{String(i + 1).padStart(2, '0')}</p>
+            <h2 class="card__title">{t}</h2>
+            <p class="card__text">{d}</p>
+          </div></li>
+        ))}
+      </ol>
+      <p><a class="btn btn--primary" href={site.joinUrl}>Start your membership</a></p>
+      <p class="muted">Questions first? <a href="/contact/">Contact us</a>.</p>
+    </div>
+  </section>
+</BaseLayout>
+<style>
+  .steps { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--card-gap); grid-template-columns: minmax(0, 1fr); }
+  .card__title { font-size: var(--fs-h3); line-height: var(--lh-h3); }
+  @media (min-width: 768px) { .steps { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+</style>

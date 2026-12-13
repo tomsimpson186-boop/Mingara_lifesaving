@@ -1,0 +1,22 @@
+---
+interface Props { title: string; intro?: string; crumbs?: { label: string; href: string }[]; }
+const { title, intro, crumbs = [] } = Astro.props;
+---
+<section class="page-title on-navy">
+  <div class="container">
+    {crumbs.length > 0 && (
+      <nav class="crumbs small" aria-label="Breadcrumb">
+        {crumbs.map((c) => (<><a href={c.href}>{c.label}</a> <span aria-hidden="true">/</span> </>))}
+      </nav>
+    )}
+    <h1>{title}</h1>
+    {intro && <p>{intro}</p>}
+  </div>
+</section>
+<style>
+  .crumbs a { color: var(--on-navy); }
+  .crumbs a:hover { color: var(--white); }
+  .crumbs { color: var(--on-navy); }
+  h1 { font-size: 40px; line-height: 44px; }
+  @media (min-width: 768px) { h1 { font-size: 56px; line-height: 62px; } }
+</style>

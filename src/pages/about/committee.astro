@@ -1,0 +1,19 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageTitle from '../../components/PageTitle.astro';
+const people = (await getCollection('committee')).sort((a, b) => a.data.order - b.data.order);
+---
+<BaseLayout title="Committee" description="The volunteer committee of Mingara Lifesaving.">
+  <PageTitle title="Committee" intro="The volunteers who run the club." crumbs={[{ label: 'About', href: '/about/' }]} />
+  <section class="section">
+    <div class="container grid grid--3">
+      {people.map((p) => (
+        <div class="card"><div class="card__body">
+          <p class="label">{p.data.role}</p>
+          <h3 class="card__title">{p.data.name}</h3>
+        </div></div>
+      ))}
+    </div>
+  </section>
+</BaseLayout>
