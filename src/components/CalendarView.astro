@@ -1,0 +1,87 @@
+---
+import { buildMonth, calendarMonths, monthKey, monthLabel } from '../lib/calendar';
+import { dateRange } from '../lib/content';
+import EventRow from './EventRow.astro';
+interface Props { y: number; m: number; }
+const { y, m } = Astro.props;
+const months = await calendarMonths();
+const i = months.findIndex((x) => x.y === y && x.m === m);
+const prev = months[i - 1];
+const next = months[i + 1];
+const href = (x: { y: number; m: number }) => `/events/calendar/${monthKey(x.y, x.m)}/`;
+const { weeks, events, programs } = await buildMonth(y, m);
+const heads = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+---
+<div class="cal-tabs" role="navigation" aria-label="Events view">
+  <a class="cal-tab" href="/events/">List</a>
+  <a class="cal-tab cal-tab--on" href="/events/calendar/" aria-current="page">Calendar</a>
+</div>
+
+<div class="cal-head">
+  {prev ? <a class="btn btn--secondary" href={href(prev)} aria-label={`Previous month, ${monthLabel(prev.y, prev.m)}`}>Previous</a> : <span></span>}
+  <h2 class="cal-title">{monthLabel(y, m)}</h2>
+  {next ? <a class="btn btn--secondary" href={href(next)} aria-label={`Next month, ${monthLabel(next.y, next.m)}`}>Next</a> : <span></span>}
+</div>
+
+<table class="cal">
+  <caption class="cal-cap">{monthLabel(y, m)}: events and programs</caption>
+  <thead><tr>{heads.map((h) => <th scope="col">{h}</th>)}</tr></thead>
+  <tbody>
+    {weeks.map((week) => (
+      <tr>
+        {week.map((d) => (
+          <td class:list={['cal__day', { 'cal__day--out': !d.inMonth, 'cal__day--today': d.today, 'cal__day--program': d.programs.length > 0 }]}>
+            <span class="cal__num">{d.day}</span>
+            {d.events.map((e) => <a class="cal__chip" href={`/events/${e.id}/`}>{e.data.title}</a>)}
+          </td>
+        ))}
+      </tr>
+    ))}
+  </tbody>
+</table>
+<p class="small muted cal-key"><span class="cal-key__dot cal-key__dot--event"></span>Event <span class="cal-key__dot cal-key__dot--program"></span>Program running</p>
+
+<h3 class="cal-sub">Events in {monthLabel(y, m)}</h3>
+{events.length === 0
+  ? <p>No events this month.</p>
+  : <ul class="event-list">{events.map((e) => <EventRow event={e} />)}</ul>}
+
+{programs.length > 0 && (
+  <>
+    <h3 class="cal-sub">Programs running in {monthLabel(y, m)}</h3>
+    <ul class="cal-programs">
+      {programs.map((p) => (
+        <li><a href={`/programs/${p.id}/`}>{p.data.title}</a> <span class="muted">{dateRange(p.data.startDate, p.data.endDate)}</span></li>
+      ))}
+    </ul>
+  </>
+)}
+
+<style>
+  .cal-tabs { display: inline-flex; border: 1.5px solid var(--navy); border-radius: var(--radius); margin-bottom: var(--space-5); overflow: hidden; }
+  .cal-tab { padding: 10px 20px; min-height: 44px; display: inline-flex; align-items: center; font-weight: 600; color: var(--navy); text-decoration: none; }
+  .cal-tab--on { background: var(--navy); color: var(--white); }
+  .cal-head { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); margin-bottom: var(--space-4); }
+  .cal-title { font-size: 24px; line-height: 30px; text-align: center; flex: 1; }
+  .cal { width: 100%; table-layout: fixed; border-collapse: collapse; background: var(--white); border: 1px solid var(--line); }
+  .cal-cap { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .cal th { font-size: 13px; padding: var(--space-2) 0; color: var(--slate); border-bottom: 1px solid var(--line); }
+  .cal__day { vertical-align: top; height: 56px; padding: 4px; border: 1px solid var(--line); }
+  .cal__num { display: block; font-size: 14px; line-height: 20px; font-weight: 600; color: var(--navy); }
+  .cal__day--out { background: var(--paper); }
+  .cal__day--out .cal__num { color: var(--slate); opacity: 0.55; }
+  .cal__day--program { background: #fff3cf; }
+  .cal__day--today .cal__num { display: inline-block; min-width: 24px; text-align: center; background: var(--navy); color: var(--white); border-radius: 12px; }
+  .cal__chip { display: block; margin-top: 2px; height: 6px; border-radius: 3px; background: var(--teal); font-size: 0; overflow: hidden; }
+  .cal-key { display: flex; align-items: center; gap: var(--space-2); margin: var(--space-3) 0 var(--space-6); flex-wrap: wrap; }
+  .cal-key__dot { width: 12px; height: 12px; border-radius: 3px; display: inline-block; }
+  .cal-key__dot--event { background: var(--teal); }
+  .cal-key__dot--program { background: #fff3cf; border: 1px solid var(--yellow); margin-left: var(--space-3); }
+  .cal-sub { font-size: 20px; line-height: 26px; margin: var(--space-6) 0 var(--space-3); }
+  .cal-programs { list-style: none; padding: 0; margin: 0; display: grid; gap: var(--space-3); }
+  @media (min-width: 768px) {
+    .cal__day { height: 112px; padding: 6px; }
+    .cal__chip { height: auto; font-size: 13px; line-height: 18px; padding: 2px 6px; margin-top: 4px; color: var(--white); text-decoration: none; white-space: nowrap; text-overflow: ellipsis; }
+    .cal__chip:hover { background: var(--navy); }
+  }
+</style>

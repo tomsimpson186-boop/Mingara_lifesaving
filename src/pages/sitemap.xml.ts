@@ -3,7 +3,7 @@ import { getCollection } from 'astro:content';
 import { allNews, upcomingEvents } from '../lib/content';
 
 export async function GET({ site }: APIContext) {
-  const fixed = ['/', '/about/', '/about/committee/', '/about/news/', '/programs/', '/events/', '/gallery/', '/sponsors/', '/join/', '/contact/', '/privacy/'];
+  const fixed = ['/', '/about/', '/about/committee/', '/about/news/', '/programs/', '/events/', '/events/calendar/', '/gallery/', '/sponsors/', '/join/', '/contact/', '/privacy/'];
   const news = await allNews();
   const entries: { path: string; lastmod?: Date }[] = [
     ...fixed.map((path) => ({ path })),

@@ -1,0 +1,15 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import PageTitle from '../../../components/PageTitle.astro';
+import CalendarView from '../../../components/CalendarView.astro';
+import { calendarMonths, monthKey, monthLabel } from '../../../lib/calendar';
+
+export async function getStaticPaths() {
+  return (await calendarMonths()).map(({ y, m }) => ({ params: { month: monthKey(y, m) }, props: { y, m } }));
+}
+const { y, m } = Astro.props;
+---
+<BaseLayout crumbs={[{ label: 'Events', href: '/events/' }, { label: 'Calendar', href: '/events/calendar/' }]} title={`Events calendar, ${monthLabel(y, m)}`} description={`Events, carnivals and programs at Mingara Lifesaving in ${monthLabel(y, m)}, on the Central Coast.`}>
+  <PageTitle title="Events calendar" intro="Events and programs, month by month." crumbs={[{ label: 'Events', href: '/events/' }]} />
+  <section class="section"><div class="container"><CalendarView y={y} m={m} /></div></section>
+</BaseLayout>
