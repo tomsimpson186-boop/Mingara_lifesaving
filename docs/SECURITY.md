@@ -22,6 +22,8 @@ The site is static: no database, no logins, no plugins, and it collects no membe
 - [ ] At launch: HTTPS always on, HSTS stays on (set in `public/_headers`), and automatic HTTPS rewrites on.
 - [ ] Previous deployments are kept, so a bad release can be rolled back from the Cloudflare dashboard.
 
+- [ ] The nightly-rebuild secret `CF_DEPLOY_HOOK_URL` is stored only in GitHub secrets. Anyone with that URL can trigger a build, so regenerate it if it leaks.
+
 ## Domain (at launch)
 
 - [ ] Registrar lock on.
