@@ -9,9 +9,18 @@ const events = await upcomingEvents();
   <PageTitle title="Events and carnivals" intro="What is coming up. Past events are removed automatically." />
   <section class="section">
     <div class="container">
+      <div class="cal-tabs" role="navigation" aria-label="Events view">
+        <a class="cal-tab cal-tab--on" href="/events/" aria-current="page">List</a>
+        <a class="cal-tab" href="/events/calendar/">Calendar</a>
+      </div>
       {events.length === 0
         ? <p>No events are scheduled right now. Check back soon.</p>
         : <ul class="event-list">{events.map((e) => <EventRow event={e} />)}</ul>}
     </div>
   </section>
 </BaseLayout>
+<style>
+  .cal-tabs { display: inline-flex; border: 1.5px solid var(--navy); border-radius: var(--radius); margin-bottom: var(--space-5); overflow: hidden; }
+  .cal-tab { padding: 10px 20px; min-height: 44px; display: inline-flex; align-items: center; font-weight: 600; color: var(--navy); text-decoration: none; }
+  .cal-tab--on { background: var(--navy); color: var(--white); }
+</style>

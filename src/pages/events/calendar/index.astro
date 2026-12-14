@@ -1,0 +1,11 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import PageTitle from '../../../components/PageTitle.astro';
+import CalendarView from '../../../components/CalendarView.astro';
+import { monthLabel, thisMonth } from '../../../lib/calendar';
+const { y, m } = thisMonth();
+---
+<BaseLayout crumbs={[{ label: 'Events', href: '/events/' }]} title={`Events calendar, ${monthLabel(y, m)}`} description="Month-by-month calendar of events, carnivals and programs at Mingara Lifesaving on the Central Coast.">
+  <PageTitle title="Events calendar" intro="Events and programs, month by month." crumbs={[{ label: 'Events', href: '/events/' }]} />
+  <section class="section"><div class="container"><CalendarView y={y} m={m} /></div></section>
+</BaseLayout>

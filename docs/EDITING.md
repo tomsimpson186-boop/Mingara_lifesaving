@@ -12,6 +12,7 @@ Edit the site in **Pages CMS** (https://app.pagescms.org). Nothing here touches 
 
 - **Add news:** News, Add an entry. Fill in headline, date and a short summary. If you add a photo, describe it in "Photo description". Save.
 - **Add an event:** Events and carnivals, Add an entry. Past events disappear from the site by themselves.
+- **Calendar:** the Events section also has a month-by-month calendar. It fills in by itself from events and program dates, so there is nothing extra to edit.
 - **Change a program, sponsor, committee member or gallery photo:** open it in the matching section and save.
 - **Banner images** (events and programs): use the Instagram portrait size, 1080 by 1350 pixels (4:5). The same image works on the website, Instagram and Facebook. Keep key text and faces in the middle so nothing is cut off.
 - **News photos:** landscape 16:9, 1920 by 1080 pixels (never smaller than 1200 by 675). Keep the main subject in the middle so phone and social crops still work.
