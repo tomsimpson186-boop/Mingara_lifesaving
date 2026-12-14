@@ -17,7 +17,9 @@ export const site = {
   // Official sign-up / membership system. Replace with the real link when confirmed.
   joinUrl: '/contact/',
   // Where the contact form posts to (leave empty until a form service is chosen).
-  formEndpoint: '',
+  formEndpoint: '/api/contact',
+  // Public Turnstile site key (safe to publish). Create the widget in Cloudflare, then paste the key here.
+  turnstileSiteKey: '',
   alert: {
     enabled: true,
     message: 'Alert banner: cancellations and weather notices appear here.',

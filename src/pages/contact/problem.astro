@@ -1,0 +1,12 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageTitle from '../../components/PageTitle.astro';
+import { site } from '../../data/site';
+---
+<BaseLayout title="Message not sent" description="Your message could not be sent. Please try again or email the club." noindex>
+  <PageTitle title="Sorry, that didn't send" intro="Something went wrong. Nothing was saved." />
+  <section class="section"><div class="container stack stack--md">
+    <p>Please go back and try again, or email us at {site.email}.</p>
+    <p><a class="btn btn--primary" href="/contact/">Back to the form</a></p>
+  </div></section>
+</BaseLayout>

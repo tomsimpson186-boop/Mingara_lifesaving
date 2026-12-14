@@ -1,9 +1,22 @@
 {
-  // Cloudflare Workers static-assets config: serves the built Astro site from ./dist
+  // Serves the built Astro site from ./dist. The Worker in ./worker only handles POST /api/contact.
   "name": "mingara-lifesaving",
+  "main": "worker/index.ts",
   "compatibility_date": "2026-12-01",
   "assets": {
     "directory": "./dist",
-    "not_found_handling": "404-page"
+    "binding": "ASSETS",
+    "not_found_handling": "404-page",
+    "run_worker_first": ["/api/*"]
+  },
+  // Sends the contact form to the club inbox. Needs Cloudflare Email Sending enabled for the sending domain.
+  "send_email": [{ "name": "EMAIL" }],
+  "vars": {
+    // Where messages go, and the sender address (must be on a domain onboarded to Email Sending).
+    "CONTACT_TO": "[club inbox, for example info@yourdomain.au]",
+    "CONTACT_FROM": "[website@yourdomain.au]",
+    // Hostnames the contact page is served from. Add the real domain at launch.
+    "ALLOWED_HOSTNAMES": "mingara-lifesaving.tom-simpson186.workers.dev"
   }
+  // Secret (set with: npx wrangler secret put TURNSTILE_SECRET): TURNSTILE_SECRET
 }
