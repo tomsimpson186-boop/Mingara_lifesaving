@@ -8,7 +8,7 @@ const tiers = (['Principal', 'Major', 'Supporter'] as const)
   .map((tier) => ({ tier, items: all.filter((s) => s.data.tier === tier) }))
   .filter((t) => t.items.length > 0);
 ---
-<BaseLayout title="Sponsors" description="The businesses and organisations that support Mingara Lifesaving.">
+<BaseLayout crumbs={[]} title="Sponsors" description="The businesses and organisations that sponsor and support Mingara Lifesaving on the Central Coast.">
   <PageTitle title="Sponsors and supporters" intro="Thank you to the businesses and organisations that make our club possible." />
   <section class="section">
     <div class="container stack stack--lg">

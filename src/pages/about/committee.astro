@@ -4,7 +4,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import PageTitle from '../../components/PageTitle.astro';
 const people = (await getCollection('committee')).sort((a, b) => a.data.order - b.data.order);
 ---
-<BaseLayout title="Committee" description="The volunteer committee of Mingara Lifesaving.">
+<BaseLayout crumbs={[{ label: 'About', href: '/about/' }]} title="Committee" description="Meet the volunteer committee that runs Mingara Lifesaving, a Royal Life Saving club on the Central Coast.">
   <PageTitle title="Committee" intro="The volunteers who run the club." crumbs={[{ label: 'About', href: '/about/' }]} />
   <section class="section">
     <div class="container grid grid--3">

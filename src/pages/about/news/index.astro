@@ -5,7 +5,7 @@ import NewsCard from '../../../components/NewsCard.astro';
 import { allNews } from '../../../lib/content';
 const news = await allNews();
 ---
-<BaseLayout title="News library" description="Every news story from Mingara Lifesaving.">
+<BaseLayout crumbs={[{ label: 'About', href: '/about/' }]} title="News library" description="Club news, results and announcements from Mingara Lifesaving, a Royal Life Saving club on the NSW Central Coast.">
   <PageTitle title="News library" intro="Club news, results and announcements." crumbs={[{ label: 'About', href: '/about/' }]} />
   <section class="section">
     <div class="container">

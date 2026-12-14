@@ -3,6 +3,8 @@ import { render } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PageTitle from '../../components/PageTitle.astro';
 import { upcomingEvents, formatDate } from '../../lib/content';
+import { isReal } from '../../lib/seo';
+import { site } from '../../data/site';
 
 export async function getStaticPaths() {
   return (await upcomingEvents()).map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
@@ -10,9 +12,25 @@ export async function getStaticPaths() {
 const { entry } = Astro.props;
 const { Content } = await render(entry);
 const { title, date, time, location, summary, link } = entry.data;
-const eventLd = { '@context': 'https://schema.org', '@type': 'Event', name: title, startDate: date.toISOString(), location: location ? { '@type': 'Place', name: location } : undefined, description: summary };
+const origin = Astro.site!;
+// Event search data needs a real name and place; skip it while the content is still placeholder text.
+const eventLd = isReal(title) && isReal(location)
+  ? {
+      '@context': 'https://schema.org',
+      '@type': 'Event',
+      name: title,
+      startDate: date.toISOString(),
+      ...(entry.data.endDate && { endDate: entry.data.endDate.toISOString() }),
+      eventStatus: 'https://schema.org/EventScheduled',
+      eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
+      location: { '@type': 'Place', name: location },
+      organizer: { '@type': 'Organization', name: site.name, url: origin.href },
+      ...(isReal(summary) && { description: summary }),
+      url: new URL(Astro.url.pathname, origin).href,
+    }
+  : null;
 ---
-<BaseLayout title={title} description={summary}>
+<BaseLayout title={title} description={summary} crumbs={[{ label: 'Events', href: '/events/' }]} schema={eventLd ? [eventLd] : []}>
   <PageTitle title={title} intro={[formatDate(date, { weekday: 'long' }), time, location].filter(Boolean).join(' · ')} crumbs={[{ label: 'Events', href: '/events/' }]} />
   <section class="section">
     <div class="container stack stack--md">
@@ -20,5 +38,4 @@ const eventLd = { '@context': 'https://schema.org', '@type': 'Event', name: titl
       {link && <p><a class="btn btn--primary" href={link} rel="noopener">More information</a></p>}
     </div>
   </section>
-  <script type="application/ld+json" set:html={JSON.stringify(eventLd)} />
 </BaseLayout>

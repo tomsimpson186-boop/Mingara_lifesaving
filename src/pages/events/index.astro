@@ -5,7 +5,7 @@ import EventRow from '../../components/EventRow.astro';
 import { upcomingEvents } from '../../lib/content';
 const events = await upcomingEvents();
 ---
-<BaseLayout title="Events and carnivals" description="Upcoming events, training days and carnivals at Mingara Lifesaving.">
+<BaseLayout crumbs={[]} title="Events and carnivals" description="Upcoming events, training days and carnivals at Mingara Lifesaving, a Royal Life Saving club on the Central Coast.">
   <PageTitle title="Events and carnivals" intro="What is coming up. Past events are removed automatically." />
   <section class="section">
     <div class="container">
