@@ -10,7 +10,7 @@ const items = limit ? all.slice(0, limit) : all;
   {items.map((p) => (
     <li>
       <figure>
-        <Photo image={p.data.image} alt={p.data.caption} ratio="1x1" label="Photo" sizes="(min-width: 768px) 280px, 50vw" />
+        <Photo image={p.data.image} alt={p.data.caption} ratio="1x1" focus={p.data.focus} label="Photo" sizes="(min-width: 768px) 280px, 50vw" />
         {captions && <figcaption class="small muted">{p.data.caption}</figcaption>}
       </figure>
     </li>

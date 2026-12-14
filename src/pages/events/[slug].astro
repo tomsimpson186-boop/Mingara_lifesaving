@@ -1,6 +1,7 @@
 ---
 import { render } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import Photo from '../../components/Photo.astro';
 import PageTitle from '../../components/PageTitle.astro';
 import { upcomingEvents, formatDate } from '../../lib/content';
 import { isReal } from '../../lib/seo';
@@ -11,7 +12,7 @@ export async function getStaticPaths() {
 }
 const { entry } = Astro.props;
 const { Content } = await render(entry);
-const { title, date, time, location, summary, link } = entry.data;
+const { title, date, time, location, summary, link, banner, bannerAlt, focus } = entry.data;
 const origin = Astro.site!;
 // Event search data needs a real name and place; skip it while the content is still placeholder text.
 const eventLd = isReal(title) && isReal(location)
@@ -34,6 +35,7 @@ const eventLd = isReal(title) && isReal(location)
   <PageTitle title={title} intro={[formatDate(date, { weekday: 'long' }), time, location].filter(Boolean).join(' · ')} crumbs={[{ label: 'Events', href: '/events/' }]} />
   <section class="section">
     <div class="container stack stack--md">
+      {banner && <div class="banner"><Photo image={banner} alt={bannerAlt} ratio="4x5" focus={focus} sizes="(min-width: 768px) 480px, 100vw" priority /></div>}
       <div class="prose"><Content /></div>
       {link && <p><a class="btn btn--primary" href={link} rel="noopener">More information</a></p>}
     </div>

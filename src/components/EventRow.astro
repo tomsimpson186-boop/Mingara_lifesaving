@@ -1,15 +1,17 @@
 ---
 import type { CollectionEntry } from 'astro:content';
+import { Image } from 'astro:assets';
 import { dayOf, monthShort } from '../lib/content';
 interface Props { event: CollectionEntry<'events'>; }
 const { event } = Astro.props;
-const { title, date, time, location } = event.data;
+const { title, date, time, location, banner, bannerAlt, focus } = event.data;
 ---
 <li class="event">
   <div class="event__date">
     <span class="event__day">{dayOf(date)}</span>
     <span class="event__month label">{monthShort(date)}</span>
   </div>
+  {banner && <Image class={`event__thumb focus-${focus.replace(' ', '-')}`} src={banner} alt={bannerAlt ?? ''} width={112} height={140} loading="lazy" />}
   <div>
     <a class="event__title" href={`/events/${event.id}/`}>{title}</a>
     <p class="small muted">{[time, location].filter(Boolean).join(' · ')}</p>

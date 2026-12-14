@@ -37,3 +37,13 @@ export async function newsHighlights(limit = 3) {
   const cutoff = Date.now() - site.newsHighlightDays * 24 * 60 * 60 * 1000;
   return (await allNews()).filter((n) => n.data.date.getTime() >= cutoff).slice(0, limit);
 }
+
+/** "17 Jan to 28 Mar 2027", "From 17 Jan 2027", or "" when no start date is set. */
+export function dateRange(start?: Date, end?: Date) {
+  if (!start) return '';
+  const full = (d: Date) => formatDate(d, { day: 'numeric', month: 'short', year: 'numeric' });
+  if (!end) return `From ${full(start)}`;
+  const sameYear = start.getUTCFullYear() === end.getUTCFullYear();
+  const short = formatDate(start, sameYear ? { day: 'numeric', month: 'short', year: undefined } : { day: 'numeric', month: 'short', year: 'numeric' });
+  return `${short} to ${full(end)}`;
+}
