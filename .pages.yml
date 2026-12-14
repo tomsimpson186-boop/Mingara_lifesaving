@@ -1,0 +1,161 @@
+# Pages CMS configuration (https://pagescms.org)
+# Volunteers sign in with GitHub and can only edit the content listed here.
+# Layout, code and settings are not shown in the editor.
+
+media:
+  input: src/assets/uploads
+  output: ../../assets/uploads
+  extensions: [jpg, jpeg, png, webp]
+  categories: [image]
+
+content:
+  - name: news
+    label: News
+    type: collection
+    path: src/content/news
+    filename: "{primary}.md"
+    format: yaml-frontmatter
+    view:
+      fields: [title, date]
+      primary: title
+      sort: [date]
+      default:
+        sort: date
+        order: desc
+    fields:
+      - { name: title, label: Headline, type: string, required: true, description: "Plain words people would search for. About 30 to 60 characters." }
+      - { name: date, label: Date, type: date, required: true }
+      - { name: summary, label: Short summary, type: text, required: true, description: "One or two sentences, 70 to 160 characters. Shown in lists and on Google." }
+      - { name: image, label: Photo, type: image, description: "Landscape 16:9, 1920 by 1080 pixels (at least 1200 by 675). Keep the main subject in the middle." }
+      - { name: imageAlt, label: Photo description, type: string, description: "Required if you add a photo. Say what the photo shows, for people who cannot see it." }
+      - name: focus
+        label: Main subject position
+        type: select
+        default: center
+        description: "Only needed if your photo is not the recommended shape. Choose where the most important part is and the site keeps it in view when it crops. Otherwise leave as center."
+        options:
+          values: [center, top, bottom, left, right, top left, top right, bottom left, bottom right]
+      - { name: updated, label: Date updated, type: date, description: "Only if you changed a story after publishing." }
+      - { name: body, label: Story, type: rich-text }
+
+  - name: events
+    label: Events and carnivals
+    type: collection
+    path: src/content/events
+    filename: "{primary}.md"
+    format: yaml-frontmatter
+    view:
+      fields: [title, date]
+      primary: title
+      sort: [date]
+      default:
+        sort: date
+        order: asc
+    fields:
+      - { name: title, label: Event name, type: string, required: true }
+      - { name: banner, label: Banner image, type: image, description: "Instagram portrait size, 1080 by 1350 pixels (4:5). Shown on the event page and list, and ready to reuse on social media." }
+      - { name: bannerAlt, label: Banner description, type: string, description: "Required if you add a banner. Say what the image shows." }
+      - name: focus
+        label: Main subject position
+        type: select
+        default: center
+        description: "Only needed if your photo is not the recommended shape. Choose where the most important part is and the site keeps it in view when it crops. Otherwise leave as center."
+        options:
+          values: [center, top, bottom, left, right, top left, top right, bottom left, bottom right]
+      - { name: date, label: Start date, type: date, required: true }
+      - { name: endDate, label: End date, type: date, description: "Only for events over more than one day." }
+      - { name: time, label: Time, type: string, description: "For example 8:00 am to 12:00 pm" }
+      - { name: location, label: Location, type: string, required: true }
+      - { name: summary, label: Short description, type: text, required: true, description: "70 to 160 characters." }
+      - { name: link, label: Entry or info link, type: string, description: "Optional. Full web address starting with https://" }
+      - { name: body, label: Details, type: rich-text, description: "What happens, who it is for, what to bring, how to enter." }
+
+  - name: programs
+    label: Programs
+    type: collection
+    path: src/content/programs
+    filename: "{primary}.md"
+    format: yaml-frontmatter
+    view:
+      fields: [title, order]
+      primary: title
+      sort: [order]
+      default:
+        sort: order
+        order: asc
+    fields:
+      - { name: title, label: Program name, type: string, required: true }
+      - { name: order, label: Order on the page, type: number, description: "1 shows first." }
+      - { name: summary, label: Short description, type: text, required: true }
+      - { name: banner, label: Banner image, type: image, description: "Instagram portrait size, 1080 by 1350 pixels (4:5). Shown on the card and page, and ready to reuse on social media." }
+      - { name: bannerAlt, label: Banner description, type: string, description: "Required if you add a banner. Say what the photo shows." }
+      - name: focus
+        label: Main subject position
+        type: select
+        default: center
+        description: "Only needed if your photo is not the recommended shape. Choose where the most important part is and the site keeps it in view when it crops. Otherwise leave as center."
+        options:
+          values: [center, top, bottom, left, right, top left, top right, bottom left, bottom right]
+      - { name: startDate, label: First day, type: date, description: "When the program starts." }
+      - { name: endDate, label: Last day, type: date, description: "Leave empty if it has no end date." }
+      - { name: who, label: Who it is for, type: string }
+      - { name: when, label: Days and times, type: string, description: "For example Saturdays, 8 to 9 am" }
+      - { name: cost, label: Cost, type: string }
+      - { name: body, label: Full description, type: rich-text }
+
+  - name: sponsors
+    label: Sponsors
+    type: collection
+    path: src/content/sponsors
+    filename: "{primary}.json"
+    format: json
+    view:
+      fields: [name, tier]
+      primary: name
+    fields:
+      - { name: name, label: Sponsor name, type: string, required: true }
+      - name: tier
+        label: Level
+        type: select
+        options:
+          values: [Principal, Major, Supporter]
+        default: Supporter
+      - { name: url, label: Website, type: string, description: "Full web address starting with https://" }
+      - { name: logo, label: Logo, type: image }
+
+  - name: committee
+    label: Committee
+    type: collection
+    path: src/content/committee
+    filename: "{primary}.json"
+    format: json
+    view:
+      fields: [name, role, order]
+      primary: name
+      sort: [order]
+    fields:
+      - { name: name, label: Name, type: string, required: true }
+      - { name: role, label: Role, type: string, required: true }
+      - { name: order, label: Order on the page, type: number, description: "1 shows first." }
+
+  - name: gallery
+    label: Gallery
+    type: collection
+    path: src/content/gallery
+    filename: "{primary}.json"
+    format: json
+    view:
+      fields: [caption, order]
+      primary: caption
+      sort: [order]
+    fields:
+      - { name: caption, label: Caption, type: string, required: true, description: "Marketing photos only. Check everyone shown has given consent." }
+      - { name: image, label: Photo, type: image }
+      - name: focus
+        label: Main subject position
+        type: select
+        default: center
+        description: "Only needed if your photo is not the recommended shape. Choose where the most important part is and the site keeps it in view when it crops. Otherwise leave as center."
+        options:
+          values: [center, top, bottom, left, right, top left, top right, bottom left, bottom right]
+      - { name: order, label: Order on the page, type: number }

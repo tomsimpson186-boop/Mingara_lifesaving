@@ -32,7 +32,7 @@ const crumbs = [{ label: 'About', href: '/about/' }, { label: 'News library', hr
   <PageTitle title={entry.data.title} intro={formatDate(entry.data.date)} crumbs={crumbs} />
   <section class="section">
     <div class="container stack stack--lg">
-      {entry.data.image && <Photo image={entry.data.image} alt={entry.data.imageAlt ?? ''} ratio="3x2" />}
+      {entry.data.image && <Photo image={entry.data.image} alt={entry.data.imageAlt ?? ''} ratio="16x9" focus={entry.data.focus} priority />}
       <div class="prose"><Content /></div>
     </div>
   </section>

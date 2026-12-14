@@ -3,19 +3,24 @@ import { getCollection, render } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PageTitle from '../../components/PageTitle.astro';
 import CtaBand from '../../components/CtaBand.astro';
+import Photo from '../../components/Photo.astro';
+import { dateRange } from '../../lib/content';
 
 export async function getStaticPaths() {
   return (await getCollection('programs')).map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
 }
 const { entry } = Astro.props;
 const { Content } = await render(entry);
-const facts = [['Who it is for', entry.data.who], ['When', entry.data.when], ['Cost', entry.data.cost]].filter(([, v]) => v);
+const facts = [['Runs', dateRange(entry.data.startDate, entry.data.endDate)], ['Who it is for', entry.data.who], ['When', entry.data.when], ['Cost', entry.data.cost]].filter(([, v]) => v);
 ---
 <BaseLayout title={entry.data.title} description={entry.data.summary} crumbs={[{ label: 'Programs', href: '/programs/' }]}>
   <PageTitle title={entry.data.title} intro={entry.data.summary} crumbs={[{ label: 'Programs', href: '/programs/' }]} />
   <section class="section">
     <div class="container split">
-      <div class="prose"><Content /></div>
+      <div class="stack stack--md">
+        {entry.data.banner && <div class="banner"><Photo image={entry.data.banner} alt={entry.data.bannerAlt} ratio="4x5" focus={entry.data.focus} sizes="(min-width: 768px) 480px, 100vw" priority /></div>}
+        <div class="prose"><Content /></div>
+      </div>
       <aside class="card"><div class="card__body">
         <h3 class="card__title">At a glance</h3>
         <dl class="facts">

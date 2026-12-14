@@ -1,13 +1,18 @@
 ---
 import type { CollectionEntry } from 'astro:content';
 interface Props { program: CollectionEntry<'programs'>; index: number; }
+import Photo from './Photo.astro';
+import { dateRange } from '../lib/content';
 const { program, index } = Astro.props;
+const range = dateRange(program.data.startDate, program.data.endDate);
 ---
 <article class="card">
+  {program.data.banner && <Photo image={program.data.banner} alt={program.data.bannerAlt} ratio="4x5" focus={program.data.focus} sizes="(min-width: 768px) 400px, 100vw" />}
   <div class="card__body">
     <p class="card__num">{String(index + 1).padStart(2, '0')}</p>
     <h3 class="card__title"><a href={`/programs/${program.id}/`}>{program.data.title}</a></h3>
     <p class="card__text">{program.data.summary}</p>
+    {range && <p class="card__text"><strong>{range}</strong></p>}
     <a class="link" href={`/programs/${program.id}/`}>Learn more</a>
   </div>
 </article>
