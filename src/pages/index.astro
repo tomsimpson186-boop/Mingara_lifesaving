@@ -55,6 +55,7 @@ const programs = (await getCollection('programs')).sort((a, b) => a.data.order -
             <ul class="event-list">
               {events.map((e) => <EventRow event={e} />)}
             </ul>
+            <p class="events-cal"><a class="link" href="/events/calendar/">View calendar</a></p>
           </div>
         )}
       </div>
@@ -88,6 +89,7 @@ const programs = (await getCollection('programs')).sort((a, b) => a.data.order -
   .hero__lead { color: var(--on-navy); font-size: var(--fs-lead); line-height: var(--lh-lead); max-width: 520px; }
   .hero__photo { order: 3; }
   .hero__photo :global(.photo) { border-radius: 0; }
+  .events-cal { margin-top: var(--space-4); }
   .news-grid { display: grid; gap: var(--card-gap); grid-template-columns: minmax(0, 1fr); }
   .news-side { display: flex; flex-direction: column; gap: var(--card-gap); }
   @media (min-width: 768px) {
