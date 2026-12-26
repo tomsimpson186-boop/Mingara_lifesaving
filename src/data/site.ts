@@ -38,6 +38,7 @@ export const nav = [
   },
   { label: 'Programs', href: '/programs/' },
   { label: 'Events', href: '/events/' },
+  { label: 'Results', href: '/results/' },
   { label: 'Gallery', href: '/gallery/' },
   { label: 'Sponsors', href: '/sponsors/' },
   { label: 'Contact', href: '/contact/' },

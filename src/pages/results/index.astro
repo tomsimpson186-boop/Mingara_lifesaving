@@ -1,0 +1,40 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageTitle from '../../components/PageTitle.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import PointTable from '../../components/PointTable.astro';
+const all = (await getCollection('results')).sort((a, b) => b.data.year - a.data.year);
+const latest = all.find((r) => r.data.pointscore?.length);
+---
+<BaseLayout crumbs={[]} title="Results" description="Past pool rescue carnival results and club point scores for Central Coast clubs, including Mingara Lifesaving.">
+  <PageTitle title="Results" intro="Pool rescue carnival results and club point scores on the Central Coast." />
+  {latest && (
+    <section class="section">
+      <div class="container stack stack--md">
+        <h2>{latest.data.pointscoreTitle ?? `${latest.data.year} club points`}</h2>
+        <PointTable rows={latest.data.pointscore!} />
+        {latest.data.pointscoreNote && <p class="card__text">{latest.data.pointscoreNote}</p>}
+        <a class="link" href={`/results/${latest.data.year}/`}>Full {latest.data.year} carnival page</a>
+      </div>
+    </section>
+  )}
+  <section class="section">
+    <div class="container stack stack--md">
+      <h2>Past carnivals</h2>
+      <div class="grid grid--3">
+        {all.map((r) => (
+          <article class="card">
+            <div class="card__body">
+              <p class="card__num">{r.data.year}</p>
+              <h3 class="card__title"><a href={`/results/${r.data.year}/`}>{r.data.title}</a></h3>
+              <p class="card__text">{r.data.summary}</p>
+              <a class="link" href={`/results/${r.data.year}/`}>See {r.data.year} results</a>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+  <CtaBand />
+</BaseLayout>
