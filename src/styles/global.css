@@ -221,7 +221,7 @@ a:hover { color: var(--navy); }
    look softer and more expensive. Supported in current Chrome and Edge; other
    browsers show the ordinary rounded corner of the same size, which is fine. */
 @supports (corner-shape: squircle) {
-  .card, .btn, .photo, .photo-frame, .event__thumb, .banner,
+  .card, .point-table, .btn, .photo, .photo-frame, .event__thumb, .banner,
   .field input, .field textarea, .strip__item, .nav__sub, .cal-tabs {
     corner-shape: squircle;
   }

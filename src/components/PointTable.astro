@@ -1,0 +1,44 @@
+---
+interface Row { club: string; women?: number; men?: number; teams?: number; total: number; }
+interface Props { rows: Row[]; }
+const { rows } = Astro.props;
+const has = (k: 'women' | 'men' | 'teams') => rows.some((r) => r[k] !== undefined);
+const fmt = (n?: number) => (n === undefined ? '' : n.toLocaleString('en-AU'));
+---
+<div class="point-table" role="region" aria-label="Club points" tabindex="0">
+  <table class="table">
+    <thead>
+      <tr>
+        <th scope="col">Place</th>
+        <th scope="col">Club</th>
+        <th scope="col" class="num">Total</th>
+        {has('women') && <th scope="col" class="num">Women</th>}
+        {has('men') && <th scope="col" class="num">Men</th>}
+        {has('teams') && <th scope="col" class="num">Teams</th>}
+      </tr>
+    </thead>
+    <tbody>
+      {rows.map((r, i) => (
+        <tr>
+          <td>{i + 1}</td>
+          <th scope="row">{r.club}</th>
+          <td class="num"><strong>{fmt(r.total)}</strong></td>
+          {has('women') && <td class="num">{fmt(r.women)}</td>}
+          {has('men') && <td class="num">{fmt(r.men)}</td>}
+          {has('teams') && <td class="num">{fmt(r.teams)}</td>}
+        </tr>
+      ))}
+    </tbody>
+  </table>
+</div>
+<style>
+  .point-table { overflow-x: auto; border: 1px solid var(--line); border-radius: var(--radius-card); background: var(--white); }
+  .point-table table { min-width: 400px; }
+  .point-table th, .point-table td { padding: var(--space-3) var(--space-2); }
+  .point-table tbody th { font-weight: 600; border-bottom: 1px solid var(--line); }
+  .point-table th:first-child, .point-table td:first-child { padding-left: var(--space-3); width: 1%; }
+  .point-table th:last-child, .point-table td:last-child { padding-right: var(--space-3); }
+  .point-table th:nth-child(3), .point-table td:nth-child(3) { background: rgba(11, 37, 69, 0.04); }
+  .point-table tbody tr:last-child > * { border-bottom: 0; }
+  .num { text-align: right !important; font-variant-numeric: tabular-nums; }
+</style>

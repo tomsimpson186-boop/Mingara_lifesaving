@@ -103,6 +103,42 @@ content:
       - { name: cost, label: Cost, type: string }
       - { name: body, label: Full description, type: rich-text }
 
+  - name: results
+    label: Results
+    type: collection
+    path: src/content/results
+    filename: "{year}.md"
+    format: yaml-frontmatter
+    view:
+      fields: [year, title]
+      primary: title
+      sort: [year]
+      default:
+        sort: year
+        order: desc
+    fields:
+      - { name: year, label: Year, type: number, required: true }
+      - { name: title, label: Carnival name, type: string, required: true }
+      - { name: date, label: Date of the carnival, type: date, required: true }
+      - { name: summary, label: Short summary, type: text, required: true }
+      - { name: individualResults, label: Number of individual results, type: number }
+      - { name: teamResults, label: Number of team and relay results, type: number }
+      - { name: swimmers, label: Number of swimmers, type: number, description: "Count each person once." }
+      - { name: pointscoreTitle, label: Club points table heading, type: string, description: "Leave empty if no club points were printed." }
+      - { name: pointscoreNote, label: Club points note, type: text, description: "One or two sentences on how the points were worked out." }
+      - name: pointscore
+        label: Club points table
+        type: object
+        list: true
+        description: "One row per club, in finishing order."
+        fields:
+          - { name: club, label: Club, type: string, required: true }
+          - { name: women, label: Women points, type: number }
+          - { name: men, label: Men points, type: number }
+          - { name: teams, label: Relay and team points, type: number }
+          - { name: total, label: Total points, type: number, required: true }
+      - { name: body, label: Notes, type: rich-text, description: "Club results only. Do not type swimmer names here, especially children." }
+
   - name: sponsors
     label: Sponsors
     type: collection

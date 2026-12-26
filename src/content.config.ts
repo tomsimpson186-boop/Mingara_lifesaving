@@ -65,6 +65,32 @@ const programs = defineCollection({
     }),
 });
 
+const results = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/results' }),
+  schema: z.object({
+    title: z.string(),
+    year: z.number(),
+    date: z.coerce.date(),
+    summary: z.string(),
+    individualResults: z.number().optional(),
+    teamResults: z.number().optional(),
+    swimmers: z.number().optional(),
+    pointscoreTitle: z.string().optional(),
+    pointscoreNote: z.string().optional(),
+    pointscore: z
+      .array(
+        z.object({
+          club: z.string(),
+          women: z.number().optional(),
+          men: z.number().optional(),
+          teams: z.number().optional(),
+          total: z.number(),
+        }),
+      )
+      .optional(),
+  }),
+});
+
 const sponsors = defineCollection({
   loader: glob({ pattern: '**/*.json', base: './src/content/sponsors' }),
   schema: ({ image }) =>
@@ -96,4 +122,4 @@ const gallery = defineCollection({
     }),
 });
 
-export const collections = { events, news, programs, sponsors, committee, gallery };
+export const collections = { events, news, programs, results, sponsors, committee, gallery };
