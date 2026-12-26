@@ -3,6 +3,8 @@ import Logo from './Logo.astro';
 import { nav, site } from '../data/site';
 const path = Astro.url.pathname;
 const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWith(href));
+const isSectionActive = (item: { href: string; children?: { href: string }[] }) =>
+  isActive(item.href) || (item.children ?? []).some((c) => isActive(c.href));
 ---
 <header class="site-header">
   <div class="container site-header__inner">
@@ -12,7 +14,7 @@ const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWit
       <ul class="nav__list">
         {nav.map((item) => (
           <li class="nav__item">
-            <a href={item.href} aria-current={isActive(item.href) ? 'page' : undefined}>{item.label}</a>
+            <a href={item.href} aria-current={isSectionActive(item) ? 'page' : undefined}>{item.label}</a>
             {item.children && (
               <ul class="nav__sub">
                 {item.children.map((c) => (

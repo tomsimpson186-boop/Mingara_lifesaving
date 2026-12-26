@@ -36,9 +36,15 @@ export const nav = [
       { label: 'News library', href: '/about/news/' },
     ],
   },
-  { label: 'Programs', href: '/programs/' },
-  { label: 'Events', href: '/events/' },
-  { label: 'Results', href: '/results/' },
+  {
+    label: 'Events',
+    href: '/events/',
+    children: [
+      { label: 'Events and carnivals', href: '/events/' },
+      { label: 'Programs', href: '/programs/' },
+      { label: 'Results', href: '/results/' },
+    ],
+  },
   { label: 'Gallery', href: '/gallery/' },
   { label: 'Sponsors', href: '/sponsors/' },
   { label: 'Contact', href: '/contact/' },
